@@ -1,0 +1,238 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+enum ProcessingStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+model User {
+  id          String   @id @default(uuid())
+  email       String   @unique
+  username    String   @unique
+  password    String
+  displayName String?
+  role        UserRole @default(USER)
+  avatarUrl   String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  refreshTokens    RefreshToken[]
+  watchHistory     WatchHistory[]
+  continueWatching ContinueWatching[]
+  sessions         UserSession[]
+
+  @@index([email])
+  @@index([username])
+  @@map("users")
+}
+
+model Anime {
+  id            String   @id @default(uuid())
+  title         String
+  synopsis      String?
+  posterUrl     String?
+  bannerUrl     String?
+  type          String?  @default("TV")
+  releaseDate   DateTime?
+  status        String?  @default("ongoing")
+  totalEpisodes Int?
+  averageRating Float?
+  isPublished   Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  studioId String?
+  studio   Studio? @relation(fields: [studioId], references: [id])
+
+  genres  AnimeGenre[]
+  seasons Season[]
+
+  @@index([title])
+  @@index([isPublished])
+  @@index([status])
+  @@index([releaseDate])
+  @@map("anime")
+}
+
+model Genre {
+  id   String @id @default(uuid())
+  name String @unique
+  slug String @unique
+
+  anime AnimeGenre[]
+
+  @@map("genres")
+}
+
+model AnimeGenre {
+  id      String @id @default(uuid())
+  animeId String
+  genreId String
+
+  anime Anime @relation(fields: [animeId], references: [id], onDelete: Cascade)
+  genre Genre @relation(fields: [genreId], references: [id], onDelete: Cascade)
+
+  @@unique([animeId, genreId])
+  @@index([genreId])
+  @@map("anime_genres")
+}
+
+model Studio {
+  id      String  @id @default(uuid())
+  name    String  @unique
+  logoUrl String?
+  website String?
+
+  anime Anime[]
+
+  @@map("studios")
+}
+
+model Season {
+  id        String   @id @default(uuid())
+  title     String
+  synopsis  String?
+  order     Int      @default(1)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  animeId  String
+  anime    Anime     @relation(fields: [animeId], references: [id], onDelete: Cascade)
+  episodes Episode[]
+
+  @@index([animeId])
+  @@map("seasons")
+}
+
+model Episode {
+  id               String           @id @default(uuid())
+  episodeNumber    Int
+  title            String
+  synopsis         String?
+  duration         Int?
+  thumbnailUrl     String?
+  isPublished      Boolean          @default(false)
+  processingStatus ProcessingStatus @default(PENDING)
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+
+  seasonId String
+  season   Season @relation(fields: [seasonId], references: [id], onDelete: Cascade)
+
+  assets           EpisodeAsset[]
+  subtitles        Subtitle[]
+  watchHistory     WatchHistory[]
+  continueWatching ContinueWatching[]
+
+  @@unique([seasonId, episodeNumber])
+  @@index([seasonId])
+  @@index([processingStatus])
+  @@map("episodes")
+}
+
+model EpisodeAsset {
+  id          String   @id @default(uuid())
+  quality     String
+  playlistUrl String
+  fileSize    Int?
+  createdAt   DateTime @default(now())
+
+  episodeId String
+  episode   Episode @relation(fields: [episodeId], references: [id], onDelete: Cascade)
+
+  @@unique([episodeId, quality])
+  @@map("episode_assets")
+}
+
+model Subtitle {
+  id        String   @id @default(uuid())
+  language  String
+  label     String
+  fileUrl   String
+  createdAt DateTime @default(now())
+
+  episodeId String
+  episode   Episode @relation(fields: [episodeId], references: [id], onDelete: Cascade)
+
+  @@unique([episodeId, language])
+  @@map("subtitles")
+}
+
+model WatchHistory {
+  id         String   @id @default(uuid())
+  progress   Int      @default(0)
+  duration   Int      @default(0)
+  percentage Float    @default(0)
+  watchedAt  DateTime @default(now())
+
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  episodeId String
+  episode   Episode  @relation(fields: [episodeId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, episodeId])
+  @@index([userId])
+  @@index([watchedAt])
+  @@map("watch_history")
+}
+
+model ContinueWatching {
+  id          String   @id @default(uuid())
+  progress    Int      @default(0)
+  duration    Int      @default(0)
+  percentage  Float    @default(0)
+  isCompleted Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  episodeId String
+  episode   Episode  @relation(fields: [episodeId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, episodeId])
+  @@index([userId])
+  @@map("continue_watching")
+}
+
+model RefreshToken {
+  id        String   @id @default(uuid())
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([token])
+  @@map("refresh_tokens")
+}
+
+model UserSession {
+  id        String   @id @default(uuid())
+  token     String   @unique
+  ipAddress String?
+  userAgent String?
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("user_sessions")
+}

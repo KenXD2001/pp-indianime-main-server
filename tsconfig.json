@@ -1,0 +1,42 @@
+{
+  "compilerOptions": {
+    "module": "commonjs",
+    "moduleResolution": "node",
+
+    "esModuleInterop": true,
+    "isolatedModules": true,
+    "declaration": true,
+    "removeComments": true,
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "allowSyntheticDefaultImports": true,
+    "target": "ES2023",
+    "sourceMap": true,
+    "outDir": "./dist",
+    "baseUrl": "./",
+    "incremental": true,
+    "skipLibCheck": true,
+    "strictNullChecks": true,
+    "forceConsistentCasingInFileNames": true,
+    "noImplicitAny": true,
+    "strictBindCallApply": true,
+    "noFallthroughCasesInSwitch": true,
+    "paths": {
+      "@/*": ["src/*"],
+      "@config/*": ["src/config/*"],
+      "@common/*": ["src/common/*"],
+      "@database/*": ["src/database/*"],
+      "@redis/*": ["src/redis/*"],
+      "@auth/*": ["src/auth/*"],
+      "@users/*": ["src/users/*"],
+      "@anime/*": ["src/anime/*"],
+      "@genres/*": ["src/genres/*"],
+      "@studios/*": ["src/studios/*"],
+      "@seasons/*": ["src/seasons/*"],
+      "@episodes/*": ["src/episodes/*"],
+      "@watch-history/*": ["src/watch-history/*"],
+      "@continue-watching/*": ["src/continue-watching/*"],
+      "@uploads/*": ["src/uploads/*"]
+    }
+  }
+}
