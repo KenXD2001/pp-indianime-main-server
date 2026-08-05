@@ -27,8 +27,20 @@ let AnimeController = class AnimeController {
     async create(createAnimeDto) {
         return this.animeService.create(createAnimeDto);
     }
-    async findAll(page, limit, search, genreId) {
-        return this.animeService.findAll(page ? parseInt(page, 10) : 1, limit ? parseInt(limit, 10) : 10, search, genreId);
+    async findAll(page, limit, search, genreId, tagId, format, source, countryOfOrigin, seasonYear, seasonPeriod, status, studioId, sort, isPublished) {
+        return this.animeService.findAll(page ? parseInt(page, 10) : 1, limit ? parseInt(limit, 10) : 10, search, genreId, format, source, countryOfOrigin, seasonYear, tagId, seasonPeriod, status, studioId, sort, isPublished);
+    }
+    async findFeatured() {
+        return this.animeService.findFeatured();
+    }
+    async findTrending(limit) {
+        return this.animeService.findTrending(limit ? parseInt(limit, 10) : 10);
+    }
+    async findUpcoming(limit) {
+        return this.animeService.findUpcoming(limit ? parseInt(limit, 10) : 6);
+    }
+    async findCurrentSeason(limit) {
+        return this.animeService.findCurrentSeason(limit ? parseInt(limit, 10) : 32);
     }
     async findOne(id) {
         return this.animeService.findOne(id);
@@ -47,7 +59,7 @@ exports.AnimeController = AnimeController;
 __decorate([
     (0, common_1.Post)(),
     (0, common_1.UseGuards)(common_2.JwtAuthGuard, common_2.RolesGuard),
-    (0, common_2.Roles)('admin'),
+    (0, common_2.Roles)('ADMIN'),
     (0, swagger_1.ApiBearerAuth)(),
     (0, swagger_1.ApiOperation)({ summary: 'Create a new anime (admin only)' }),
     (0, swagger_1.ApiResponse)({ status: 201, description: 'Anime created successfully' }),
@@ -58,16 +70,61 @@ __decorate([
 ], AnimeController.prototype, "create", null);
 __decorate([
     (0, common_1.Get)(),
-    (0, swagger_1.ApiOperation)({ summary: 'Get all anime' }),
+    (0, swagger_1.ApiOperation)({ summary: 'Get all anime with filtering and pagination' }),
     (0, swagger_1.ApiResponse)({ status: 200, description: 'Anime list returned' }),
     __param(0, (0, common_1.Query)('page')),
     __param(1, (0, common_1.Query)('limit')),
     __param(2, (0, common_1.Query)('search')),
     __param(3, (0, common_1.Query)('genreId')),
+    __param(4, (0, common_1.Query)('tagId')),
+    __param(5, (0, common_1.Query)('format')),
+    __param(6, (0, common_1.Query)('source')),
+    __param(7, (0, common_1.Query)('countryOfOrigin')),
+    __param(8, (0, common_1.Query)('seasonYear')),
+    __param(9, (0, common_1.Query)('seasonPeriod')),
+    __param(10, (0, common_1.Query)('status')),
+    __param(11, (0, common_1.Query)('studioId')),
+    __param(12, (0, common_1.Query)('sort')),
+    __param(13, (0, common_1.Query)('isPublished')),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String, String, String, String]),
+    __metadata("design:paramtypes", [String, String, String, String, String, String, String, String, String, String, String, String, String, String]),
     __metadata("design:returntype", Promise)
 ], AnimeController.prototype, "findAll", null);
+__decorate([
+    (0, common_1.Get)('featured'),
+    (0, swagger_1.ApiOperation)({ summary: 'Get featured anime for hero carousel' }),
+    (0, swagger_1.ApiResponse)({ status: 200, description: 'Featured anime returned' }),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", []),
+    __metadata("design:returntype", Promise)
+], AnimeController.prototype, "findFeatured", null);
+__decorate([
+    (0, common_1.Get)('trending'),
+    (0, swagger_1.ApiOperation)({ summary: 'Get trending anime' }),
+    (0, swagger_1.ApiResponse)({ status: 200, description: 'Trending anime returned' }),
+    __param(0, (0, common_1.Query)('limit')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", Promise)
+], AnimeController.prototype, "findTrending", null);
+__decorate([
+    (0, common_1.Get)('upcoming'),
+    (0, swagger_1.ApiOperation)({ summary: 'Get upcoming anime' }),
+    (0, swagger_1.ApiResponse)({ status: 200, description: 'Upcoming anime returned' }),
+    __param(0, (0, common_1.Query)('limit')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", Promise)
+], AnimeController.prototype, "findUpcoming", null);
+__decorate([
+    (0, common_1.Get)('current-season'),
+    (0, swagger_1.ApiOperation)({ summary: 'Get current season anime' }),
+    (0, swagger_1.ApiResponse)({ status: 200, description: 'Current season anime returned' }),
+    __param(0, (0, common_1.Query)('limit')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", Promise)
+], AnimeController.prototype, "findCurrentSeason", null);
 __decorate([
     (0, common_1.Get)(':id'),
     (0, swagger_1.ApiOperation)({ summary: 'Get anime by ID' }),
@@ -81,7 +138,7 @@ __decorate([
 __decorate([
     (0, common_1.Put)(':id'),
     (0, common_1.UseGuards)(common_2.JwtAuthGuard, common_2.RolesGuard),
-    (0, common_2.Roles)('admin'),
+    (0, common_2.Roles)('ADMIN'),
     (0, swagger_1.ApiBearerAuth)(),
     (0, swagger_1.ApiOperation)({ summary: 'Update anime (admin only)' }),
     (0, swagger_1.ApiResponse)({ status: 200, description: 'Anime updated successfully' }),
@@ -94,7 +151,7 @@ __decorate([
 __decorate([
     (0, common_1.Delete)(':id'),
     (0, common_1.UseGuards)(common_2.JwtAuthGuard, common_2.RolesGuard),
-    (0, common_2.Roles)('admin'),
+    (0, common_2.Roles)('ADMIN'),
     (0, swagger_1.ApiBearerAuth)(),
     (0, swagger_1.ApiOperation)({ summary: 'Delete anime (admin only)' }),
     (0, swagger_1.ApiResponse)({ status: 200, description: 'Anime deleted successfully' }),
@@ -106,7 +163,7 @@ __decorate([
 __decorate([
     (0, common_1.Put)(':id/publish'),
     (0, common_1.UseGuards)(common_2.JwtAuthGuard, common_2.RolesGuard),
-    (0, common_2.Roles)('admin'),
+    (0, common_2.Roles)('ADMIN'),
     (0, swagger_1.ApiBearerAuth)(),
     (0, swagger_1.ApiOperation)({ summary: 'Toggle publish status (admin only)' }),
     (0, swagger_1.ApiResponse)({ status: 200, description: 'Publish status toggled' }),

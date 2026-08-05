@@ -72,5 +72,9 @@ export declare class UsersService {
         totalAnime: number;
         totalEpisodes: number;
         publishedAnime: number;
+        totalGenres: number;
+        totalStudios: number;
+        totalSeasons: number;
+        totalPublishedEpisodes: number;
     }>;
 }

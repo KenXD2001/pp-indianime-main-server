@@ -7,12 +7,14 @@ import { UsersModule } from './users/users.module';
 import { AnimeModule } from './anime/anime.module';
 import { GenresModule } from './genres/genres.module';
 import { StudiosModule } from './studios/studios.module';
+import { TagsModule } from './tags/tags.module';
 import { SeasonsModule } from './seasons/seasons.module';
 import { EpisodesModule } from './episodes/episodes.module';
 import { WatchHistoryModule } from './watch-history/watch-history.module';
 import { ContinueWatchingModule } from './continue-watching/continue-watching.module';
 import { UploadsModule } from './uploads/uploads.module';
 import { StreamingModule } from './streaming/streaming.module';
+import { SearchModule } from './search/search.module';
 
 @Module({
   imports: [
@@ -24,12 +26,14 @@ import { StreamingModule } from './streaming/streaming.module';
     AnimeModule,
     GenresModule,
     StudiosModule,
+    TagsModule,
     SeasonsModule,
     EpisodesModule,
     WatchHistoryModule,
     ContinueWatchingModule,
     UploadsModule,
     StreamingModule,
+    SearchModule,
   ],
 })
 export class AppModule {}

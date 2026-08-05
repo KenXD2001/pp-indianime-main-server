@@ -18,6 +18,39 @@ enum ProcessingStatus {
   FAILED
 }
 
+enum AnimeFormat {
+  TV
+  MOVIE
+  OVA
+  ONA
+  SPECIAL
+  MUSIC
+}
+
+enum AnimeSource {
+  MANGA
+  LIGHT_NOVEL
+  WEB_NOVEL
+  VISUAL_NOVEL
+  GAME
+  ORIGINAL
+  OTHER
+}
+
+enum CountryOfOrigin {
+  JAPAN
+  CHINA
+  KOREA
+  USA
+}
+
+enum SeasonPeriod {
+  WINTER
+  SPRING
+  SUMMER
+  FALL
+}
+
 model User {
   id          String   @id @default(uuid())
   email       String   @unique
@@ -40,30 +73,40 @@ model User {
 }
 
 model Anime {
-  id            String   @id @default(uuid())
-  title         String
-  synopsis      String?
-  posterUrl     String?
-  bannerUrl     String?
-  type          String?  @default("TV")
-  releaseDate   DateTime?
-  status        String?  @default("ongoing")
-  totalEpisodes Int?
-  averageRating Float?
-  isPublished   Boolean  @default(false)
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
+  id               String          @id @default(uuid())
+  title            String
+  synopsis         String?
+  posterUrl        String?
+  bannerUrl        String?
+  type             String?         @default("TV")
+  format           AnimeFormat?    @default(TV)
+  releaseDate      DateTime?
+  seasonYear       Int?
+  status           String?         @default("ongoing")
+  totalEpisodes    Int?
+  averageRating    Float?
+  source           AnimeSource?
+  countryOfOrigin  CountryOfOrigin? @default(JAPAN)
+  isPublished      Boolean         @default(false)
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
 
   studioId String?
   studio   Studio? @relation(fields: [studioId], references: [id])
 
   genres  AnimeGenre[]
+  tags    AnimeTag[]
   seasons Season[]
 
   @@index([title])
   @@index([isPublished])
   @@index([status])
   @@index([releaseDate])
+  @@index([format])
+  @@index([source])
+  @@index([countryOfOrigin])
+  @@index([seasonYear])
+  @@index([averageRating])
   @@map("anime")
 }
 
@@ -90,6 +133,28 @@ model AnimeGenre {
   @@map("anime_genres")
 }
 
+model Tag {
+  id        String     @id @default(uuid())
+  name      String     @unique
+  slug      String     @unique
+  animeTags AnimeTag[]
+
+  @@map("tags")
+}
+
+model AnimeTag {
+  id      String @id @default(uuid())
+  animeId String
+  tagId   String
+
+  anime Anime @relation(fields: [animeId], references: [id], onDelete: Cascade)
+  tag   Tag   @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@unique([animeId, tagId])
+  @@index([tagId])
+  @@map("anime_tags")
+}
+
 model Studio {
   id      String  @id @default(uuid())
   name    String  @unique
@@ -102,12 +167,16 @@ model Studio {
 }
 
 model Season {
-  id        String   @id @default(uuid())
-  title     String
-  synopsis  String?
-  order     Int      @default(1)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id           String        @id @default(uuid())
+  title        String?
+  synopsis     String?
+  order        Int           @default(1)
+  seasonPeriod SeasonPeriod?
+  seasonYear   Int?
+  posterUrl    String?
+  trailerUrl   String?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
 
   animeId  String
   anime    Anime     @relation(fields: [animeId], references: [id], onDelete: Cascade)

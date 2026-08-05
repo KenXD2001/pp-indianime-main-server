@@ -12,15 +12,23 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.CreateAnimeDto = void 0;
 const class_validator_1 = require("class-validator");
 const swagger_1 = require("@nestjs/swagger");
+const client_1 = require("@prisma/client");
 class CreateAnimeDto {
     title;
     synopsis;
     posterUrl;
     bannerUrl;
     type;
+    format;
     releaseDate;
+    seasonYear;
+    totalEpisodes;
+    averageRating;
     status;
+    source;
+    countryOfOrigin;
     genreIds;
+    tagIds;
     studioId;
 }
 exports.CreateAnimeDto = CreateAnimeDto;
@@ -54,11 +62,38 @@ __decorate([
     __metadata("design:type", String)
 ], CreateAnimeDto.prototype, "type", void 0);
 __decorate([
+    (0, swagger_1.ApiPropertyOptional)({ enum: client_1.AnimeFormat, example: client_1.AnimeFormat.TV }),
+    (0, class_validator_1.IsEnum)(client_1.AnimeFormat),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", String)
+], CreateAnimeDto.prototype, "format", void 0);
+__decorate([
     (0, swagger_1.ApiPropertyOptional)({ example: '2002-10-03' }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", String)
 ], CreateAnimeDto.prototype, "releaseDate", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ example: 2002 }),
+    (0, class_validator_1.IsNumber)(),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", Number)
+], CreateAnimeDto.prototype, "seasonYear", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ example: 24, description: 'Total number of episodes' }),
+    (0, class_validator_1.IsNumber)(),
+    (0, class_validator_1.Min)(0),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", Number)
+], CreateAnimeDto.prototype, "totalEpisodes", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ example: 8.5, description: 'Average rating (0-10)' }),
+    (0, class_validator_1.IsNumber)(),
+    (0, class_validator_1.Min)(0),
+    (0, class_validator_1.Max)(10),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", Number)
+], CreateAnimeDto.prototype, "averageRating", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)(),
     (0, class_validator_1.IsString)(),
@@ -66,12 +101,31 @@ __decorate([
     __metadata("design:type", String)
 ], CreateAnimeDto.prototype, "status", void 0);
 __decorate([
+    (0, swagger_1.ApiPropertyOptional)({ enum: client_1.AnimeSource, example: client_1.AnimeSource.MANGA }),
+    (0, class_validator_1.IsEnum)(client_1.AnimeSource),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", String)
+], CreateAnimeDto.prototype, "source", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ enum: client_1.CountryOfOrigin, example: client_1.CountryOfOrigin.JAPAN }),
+    (0, class_validator_1.IsEnum)(client_1.CountryOfOrigin),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", String)
+], CreateAnimeDto.prototype, "countryOfOrigin", void 0);
+__decorate([
     (0, swagger_1.ApiPropertyOptional)(),
     (0, class_validator_1.IsArray)(),
     (0, class_validator_1.IsUUID)('4', { each: true }),
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", Array)
 ], CreateAnimeDto.prototype, "genreIds", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)(),
+    (0, class_validator_1.IsArray)(),
+    (0, class_validator_1.IsUUID)('4', { each: true }),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", Array)
+], CreateAnimeDto.prototype, "tagIds", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)(),
     (0, class_validator_1.IsUUID)(),

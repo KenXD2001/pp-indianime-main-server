@@ -46,7 +46,7 @@ export class EpisodesController {
 
   @Put(':id')
   @UseGuards(JwtAuthGuard, RolesGuard)
-  @Roles('admin')
+  @Roles('ADMIN')
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Update episode (admin only)' })
   async update(
@@ -54,6 +54,15 @@ export class EpisodesController {
     @Body() updateEpisodeDto: UpdateEpisodeDto,
   ) {
     return this.episodesService.update(id, updateEpisodeDto);
+  }
+
+  @Put(':id/publish')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('ADMIN')
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Toggle episode publish status (admin only)' })
+  async togglePublish(@Param('id', ParseUUIDPipe) id: string) {
+    return this.episodesService.togglePublish(id);
   }
 
   @Delete(':id')

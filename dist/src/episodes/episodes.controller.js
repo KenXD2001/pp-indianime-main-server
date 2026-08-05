@@ -36,6 +36,9 @@ let EpisodesController = class EpisodesController {
     async update(id, updateEpisodeDto) {
         return this.episodesService.update(id, updateEpisodeDto);
     }
+    async togglePublish(id) {
+        return this.episodesService.togglePublish(id);
+    }
     async remove(id) {
         return this.episodesService.remove(id);
     }
@@ -72,7 +75,7 @@ __decorate([
 __decorate([
     (0, common_1.Put)(':id'),
     (0, common_1.UseGuards)(common_2.JwtAuthGuard, common_2.RolesGuard),
-    (0, common_2.Roles)('admin'),
+    (0, common_2.Roles)('ADMIN'),
     (0, swagger_1.ApiBearerAuth)(),
     (0, swagger_1.ApiOperation)({ summary: 'Update episode (admin only)' }),
     __param(0, (0, common_1.Param)('id', common_1.ParseUUIDPipe)),
@@ -81,6 +84,17 @@ __decorate([
     __metadata("design:paramtypes", [String, update_episode_dto_1.UpdateEpisodeDto]),
     __metadata("design:returntype", Promise)
 ], EpisodesController.prototype, "update", null);
+__decorate([
+    (0, common_1.Put)(':id/publish'),
+    (0, common_1.UseGuards)(common_2.JwtAuthGuard, common_2.RolesGuard),
+    (0, common_2.Roles)('ADMIN'),
+    (0, swagger_1.ApiBearerAuth)(),
+    (0, swagger_1.ApiOperation)({ summary: 'Toggle episode publish status (admin only)' }),
+    __param(0, (0, common_1.Param)('id', common_1.ParseUUIDPipe)),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", Promise)
+], EpisodesController.prototype, "togglePublish", null);
 __decorate([
     (0, common_1.Delete)(':id'),
     (0, common_1.UseGuards)(common_2.JwtAuthGuard, common_2.RolesGuard),

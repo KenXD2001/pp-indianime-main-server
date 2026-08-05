@@ -1,0 +1,112 @@
+[2J[3J[H[5:04:19 PM] Starting compilation in watch mode...
+
+[5:04:32 PM] Found 0 errors. Watching for file changes.
+
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [NestFactory] Starting Nest application...
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [InstanceLoader] AppModule dependencies initialized +30ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [InstanceLoader] AppConfigModule dependencies initialized +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [InstanceLoader] PassportModule dependencies initialized +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [InstanceLoader] ConfigHostModule dependencies initialized +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [UploadsService] S3 client initialized for bucket: indianime-s3-bucket-demo
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [InstanceLoader] ConfigModule dependencies initialized +2ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [InstanceLoader] ConfigModule dependencies initialized +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [InstanceLoader] DatabaseModule dependencies initialized +1ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [InstanceLoader] RedisModule dependencies initialized +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [InstanceLoader] JwtModule dependencies initialized +3ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [InstanceLoader] JwtModule dependencies initialized +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [InstanceLoader] SearchModule dependencies initialized +2ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [InstanceLoader] UploadsModule dependencies initialized +1ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [InstanceLoader] UsersModule dependencies initialized +1ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [InstanceLoader] AnimeModule dependencies initialized +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [InstanceLoader] GenresModule dependencies initialized +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [InstanceLoader] StudiosModule dependencies initialized +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [InstanceLoader] TagsModule dependencies initialized +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [InstanceLoader] SeasonsModule dependencies initialized +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [InstanceLoader] EpisodesModule dependencies initialized +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [InstanceLoader] WatchHistoryModule dependencies initialized +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [InstanceLoader] ContinueWatchingModule dependencies initialized +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [InstanceLoader] StreamingModule dependencies initialized +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [InstanceLoader] AuthModule dependencies initialized +1ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RoutesResolver] AuthController {/api/v1/auth}: +67ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/auth/register, POST} route +4ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/auth/login, POST} route +1ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/auth/refresh, POST} route +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/auth/logout, POST} route +1ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/auth/me, GET} route +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RoutesResolver] UsersController {/api/v1/users}: +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/users/profile, GET} route +1ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/users/profile, PATCH} route +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/users/password, PATCH} route +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/users, GET} route +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/users/dashboard, GET} route +1ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/users/:id, GET} route +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/users/:id, DELETE} route +1ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RoutesResolver] AnimeController {/api/v1/anime}: +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/anime, POST} route +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/anime, GET} route +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/anime/featured, GET} route +1ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/anime/trending, GET} route +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/anime/upcoming, GET} route +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/anime/current-season, GET} route +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/anime/:id, GET} route +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/anime/:id, PUT} route +1ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/anime/:id, DELETE} route +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/anime/:id/publish, PUT} route +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RoutesResolver] GenresController {/api/v1/genres}: +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/genres, POST} route +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/genres, GET} route +1ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/genres/:id, GET} route +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/genres/:id, PUT} route +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/genres/:id, DELETE} route +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RoutesResolver] StudiosController {/api/v1/studios}: +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/studios, POST} route +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/studios, GET} route +1ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/studios/:id, GET} route +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/studios/:id, PUT} route +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/studios/:id, DELETE} route +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RoutesResolver] TagsController {/api/v1/tags}: +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/tags, POST} route +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/tags, GET} route +1ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/tags/:id, GET} route +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/tags/:id, PUT} route +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/tags/:id, DELETE} route +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RoutesResolver] SeasonsController {/api/v1/anime/:animeId/seasons}: +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/anime/:animeId/seasons, POST} route +1ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/anime/:animeId/seasons, GET} route +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/anime/:animeId/seasons/:id, GET} route +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/anime/:animeId/seasons/:id, PUT} route +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/anime/:animeId/seasons/:id, DELETE} route +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RoutesResolver] EpisodesController {/api/v1/seasons/:seasonId/episodes}: +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/seasons/:seasonId/episodes, POST} route +1ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/seasons/:seasonId/episodes, GET} route +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/seasons/:seasonId/episodes/:id, GET} route +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/seasons/:seasonId/episodes/:id, PUT} route +1ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/seasons/:seasonId/episodes/:id/publish, PUT} route +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/seasons/:seasonId/episodes/:id, DELETE} route +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RoutesResolver] EpisodesTopController {/api/v1/episodes}: +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/episodes/recent, GET} route +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/episodes/:id/process, POST} route +1ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/episodes/:id/status, PUT} route +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/episodes/:id/subtitles, POST} route +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/episodes/:id/subtitles/:subtitleId, DELETE} route +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RoutesResolver] WatchHistoryController {/api/v1/watch-history}: +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/watch-history, POST} route +1ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/watch-history, GET} route +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/watch-history/:episodeId, DELETE} route +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/watch-history, DELETE} route +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RoutesResolver] ContinueWatchingController {/api/v1/continue-watching}: +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/continue-watching, POST} route +1ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/continue-watching, GET} route +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/continue-watching/:episodeId, DELETE} route +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RoutesResolver] UploadsController {/api/v1/uploads}: +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/uploads/presign, POST} route +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/uploads/:folder, POST} route +1ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/uploads/:folder/multiple, POST} route +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/uploads, DELETE} route +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RoutesResolver] StreamingController {/api/v1/stream}: +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/stream/playback-token, POST} route +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/stream/episode/:id, GET} route +1ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RoutesResolver] SearchController {/api/v1/search}: +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [RouterExplorer] Mapped {/api/v1/search, GET} route +0ms
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [PrismaService] Database connected successfully
+[Nest] 188412  - 07/17/2026, 5:04:35 PM     LOG [NestApplication] Nest application successfully started +

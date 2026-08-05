@@ -10,4 +10,9 @@ export class CreateStudioDto {
   @IsString()
   @IsOptional()
   logoUrl?: string;
+
+  @ApiPropertyOptional({ example: 'https://studiopierrot.com' })
+  @IsString()
+  @IsOptional()
+  website?: string;
 }

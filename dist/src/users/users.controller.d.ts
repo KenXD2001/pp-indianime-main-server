@@ -50,6 +50,10 @@ export declare class UsersController {
         totalAnime: number;
         totalEpisodes: number;
         publishedAnime: number;
+        totalGenres: number;
+        totalStudios: number;
+        totalSeasons: number;
+        totalPublishedEpisodes: number;
     }>;
     findOne(id: string): Promise<{
         id: string;

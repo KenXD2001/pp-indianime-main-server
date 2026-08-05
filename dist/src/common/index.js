@@ -17,6 +17,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 __exportStar(require("./decorators/roles.decorator"), exports);
 __exportStar(require("./decorators/current-user.decorator"), exports);
 __exportStar(require("./guards/jwt-auth.guard"), exports);
+__exportStar(require("./guards/api-key.guard"), exports);
 __exportStar(require("./filters/global-exception.filter"), exports);
 __exportStar(require("./interceptors/transform.interceptor"), exports);
 //# sourceMappingURL=index.js.map

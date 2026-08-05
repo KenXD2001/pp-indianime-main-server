@@ -15,6 +15,7 @@ const swagger_1 = require("@nestjs/swagger");
 class CreateStudioDto {
     name;
     logoUrl;
+    website;
 }
 exports.CreateStudioDto = CreateStudioDto;
 __decorate([
@@ -28,4 +29,10 @@ __decorate([
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", String)
 ], CreateStudioDto.prototype, "logoUrl", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ example: 'https://studiopierrot.com' }),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", String)
+], CreateStudioDto.prototype, "website", void 0);
 //# sourceMappingURL=create-studio.dto.js.map

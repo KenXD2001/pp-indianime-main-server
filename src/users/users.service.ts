@@ -133,11 +133,15 @@ export class UsersService {
   }
 
   async getDashboardStats() {
-    const [totalUsers, totalAnime, totalEpisodes, publishedAnime] = await Promise.all([
+    const [totalUsers, totalAnime, totalEpisodes, publishedAnime, totalGenres, totalStudios, totalSeasons, totalPublishedEpisodes] = await Promise.all([
       this.prisma.user.count(),
       this.prisma.anime.count(),
       this.prisma.episode.count(),
       this.prisma.anime.count({ where: { isPublished: true } }),
+      this.prisma.genre.count(),
+      this.prisma.studio.count(),
+      this.prisma.season.count(),
+      this.prisma.episode.count({ where: { isPublished: true } }),
     ]);
 
     return {
@@ -145,6 +149,10 @@ export class UsersService {
       totalAnime,
       totalEpisodes,
       publishedAnime,
+      totalGenres,
+      totalStudios,
+      totalSeasons,
+      totalPublishedEpisodes,
     };
   }
 }

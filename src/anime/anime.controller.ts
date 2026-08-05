@@ -23,7 +23,7 @@ export class AnimeController {
 
   @Post()
   @UseGuards(JwtAuthGuard, RolesGuard)
-  @Roles('admin')
+  @Roles('ADMIN')
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Create a new anime (admin only)' })
   @ApiResponse({ status: 201, description: 'Anime created successfully' })
@@ -32,19 +32,73 @@ export class AnimeController {
   }
 
   @Get()
-  @ApiOperation({ summary: 'Get all anime' })
+  @ApiOperation({ summary: 'Get all anime with filtering and pagination' })
   @ApiResponse({ status: 200, description: 'Anime list returned' })
   async findAll(
     @Query('page') page?: string,
     @Query('limit') limit?: string,
     @Query('search') search?: string,
     @Query('genreId') genreId?: string,
+    @Query('tagId') tagId?: string,
+    @Query('format') format?: string,
+    @Query('source') source?: string,
+    @Query('countryOfOrigin') countryOfOrigin?: string,
+    @Query('seasonYear') seasonYear?: string,
+    @Query('seasonPeriod') seasonPeriod?: string,
+    @Query('status') status?: string,
+    @Query('studioId') studioId?: string,
+    @Query('sort') sort?: string,
+    @Query('isPublished') isPublished?: string,
   ) {
     return this.animeService.findAll(
       page ? parseInt(page, 10) : 1,
       limit ? parseInt(limit, 10) : 10,
       search,
       genreId,
+      format,
+      source,
+      countryOfOrigin,
+      seasonYear,
+      tagId,
+      seasonPeriod,
+      status,
+      studioId,
+      sort,
+      isPublished,
+    );
+  }
+
+  @Get('featured')
+  @ApiOperation({ summary: 'Get featured anime for hero carousel' })
+  @ApiResponse({ status: 200, description: 'Featured anime returned' })
+  async findFeatured() {
+    return this.animeService.findFeatured();
+  }
+
+  @Get('trending')
+  @ApiOperation({ summary: 'Get trending anime' })
+  @ApiResponse({ status: 200, description: 'Trending anime returned' })
+  async findTrending(@Query('limit') limit?: string) {
+    return this.animeService.findTrending(
+      limit ? parseInt(limit, 10) : 10,
+    );
+  }
+
+  @Get('upcoming')
+  @ApiOperation({ summary: 'Get upcoming anime' })
+  @ApiResponse({ status: 200, description: 'Upcoming anime returned' })
+  async findUpcoming(@Query('limit') limit?: string) {
+    return this.animeService.findUpcoming(
+      limit ? parseInt(limit, 10) : 6,
+    );
+  }
+
+  @Get('current-season')
+  @ApiOperation({ summary: 'Get current season anime' })
+  @ApiResponse({ status: 200, description: 'Current season anime returned' })
+  async findCurrentSeason(@Query('limit') limit?: string) {
+    return this.animeService.findCurrentSeason(
+      limit ? parseInt(limit, 10) : 32,
     );
   }
 
@@ -58,7 +112,7 @@ export class AnimeController {
 
   @Put(':id')
   @UseGuards(JwtAuthGuard, RolesGuard)
-  @Roles('admin')
+  @Roles('ADMIN')
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Update anime (admin only)' })
   @ApiResponse({ status: 200, description: 'Anime updated successfully' })
@@ -71,7 +125,7 @@ export class AnimeController {
 
   @Delete(':id')
   @UseGuards(JwtAuthGuard, RolesGuard)
-  @Roles('admin')
+  @Roles('ADMIN')
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Delete anime (admin only)' })
   @ApiResponse({ status: 200, description: 'Anime deleted successfully' })
@@ -81,7 +135,7 @@ export class AnimeController {
 
   @Put(':id/publish')
   @UseGuards(JwtAuthGuard, RolesGuard)
-  @Roles('admin')
+  @Roles('ADMIN')
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Toggle publish status (admin only)' })
   @ApiResponse({ status: 200, description: 'Publish status toggled' })

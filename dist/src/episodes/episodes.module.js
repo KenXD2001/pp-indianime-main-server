@@ -10,12 +10,13 @@ exports.EpisodesModule = void 0;
 const common_1 = require("@nestjs/common");
 const episodes_service_1 = require("./episodes.service");
 const episodes_controller_1 = require("./episodes.controller");
+const episodes_top_controller_1 = require("./controllers/episodes-top.controller");
 let EpisodesModule = class EpisodesModule {
 };
 exports.EpisodesModule = EpisodesModule;
 exports.EpisodesModule = EpisodesModule = __decorate([
     (0, common_1.Module)({
-        controllers: [episodes_controller_1.EpisodesController],
+        controllers: [episodes_controller_1.EpisodesController, episodes_top_controller_1.EpisodesTopController],
         providers: [episodes_service_1.EpisodesService],
         exports: [episodes_service_1.EpisodesService],
     })

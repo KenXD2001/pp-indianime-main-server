@@ -25,17 +25,21 @@ export declare class StudiosService {
             id: string;
             createdAt: Date;
             updatedAt: Date;
-            studioId: string | null;
             title: string;
             synopsis: string | null;
-            type: string | null;
-            status: string | null;
-            totalEpisodes: number | null;
             isPublished: boolean;
+            studioId: string | null;
+            type: string | null;
+            format: import(".prisma/client").$Enums.AnimeFormat | null;
+            status: string | null;
+            seasonYear: number | null;
+            totalEpisodes: number | null;
+            averageRating: number | null;
+            source: import(".prisma/client").$Enums.AnimeSource | null;
+            countryOfOrigin: import(".prisma/client").$Enums.CountryOfOrigin | null;
             posterUrl: string | null;
             bannerUrl: string | null;
             releaseDate: Date | null;
-            averageRating: number | null;
         }[];
     } & {
         id: string;

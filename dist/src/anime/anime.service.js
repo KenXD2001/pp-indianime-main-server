@@ -18,7 +18,7 @@ let AnimeService = class AnimeService {
         this.prisma = prisma;
     }
     async create(createAnimeDto) {
-        const { genreIds, studioId, ...animeData } = createAnimeDto;
+        const { genreIds, tagIds, studioId, ...animeData } = createAnimeDto;
         return this.prisma.anime.create({
             data: {
                 ...animeData,
@@ -30,14 +30,22 @@ let AnimeService = class AnimeService {
                         })),
                     }
                     : undefined,
+                tags: tagIds
+                    ? {
+                        create: tagIds.map((tagId) => ({
+                            tag: { connect: { id: tagId } },
+                        })),
+                    }
+                    : undefined,
             },
             include: {
                 genres: { include: { genre: true } },
+                tags: { include: { tag: true } },
                 studio: true,
             },
         });
     }
-    async findAll(page = 1, limit = 10, search, genreId) {
+    async findAll(page = 1, limit = 10, search, genreId, format, source, countryOfOrigin, seasonYear, tagId, seasonPeriod, status, studioId, sort, isPublished) {
         const skip = (page - 1) * limit;
         const where = {};
         if (search) {
@@ -49,6 +57,52 @@ let AnimeService = class AnimeService {
         if (genreId) {
             where.genres = { some: { genreId } };
         }
+        if (tagId) {
+            where.tags = { some: { tagId } };
+        }
+        if (format) {
+            where.format = format;
+        }
+        if (source) {
+            where.source = source;
+        }
+        if (countryOfOrigin) {
+            where.countryOfOrigin = countryOfOrigin;
+        }
+        if (seasonYear) {
+            where.seasonYear = parseInt(seasonYear, 10);
+        }
+        if (status) {
+            where.status = status;
+        }
+        if (studioId) {
+            where.studioId = studioId;
+        }
+        if (isPublished !== undefined) {
+            where.isPublished = isPublished === 'true';
+        }
+        let orderBy = { createdAt: 'desc' };
+        switch (sort) {
+            case 'newest':
+                orderBy = { releaseDate: 'desc' };
+                break;
+            case 'oldest':
+                orderBy = { releaseDate: 'asc' };
+                break;
+            case 'rating':
+                orderBy = { averageRating: 'desc' };
+                break;
+            case 'title-az':
+                orderBy = { title: 'asc' };
+                break;
+            case 'title-za':
+                orderBy = { title: 'desc' };
+                break;
+            case 'popularity':
+            default:
+                orderBy = { averageRating: 'desc' };
+                break;
+        }
         const [anime, total] = await Promise.all([
             this.prisma.anime.findMany({
                 where,
@@ -56,10 +110,11 @@ let AnimeService = class AnimeService {
                 take: limit,
                 include: {
                     genres: { include: { genre: true } },
+                    tags: { include: { tag: true } },
                     studio: true,
                     seasons: true,
                 },
-                orderBy: { createdAt: 'desc' },
+                orderBy,
             }),
             this.prisma.anime.count({ where }),
         ]);
@@ -73,15 +128,98 @@ let AnimeService = class AnimeService {
             },
         };
     }
+    async findFeatured() {
+        return this.prisma.anime.findMany({
+            where: { isPublished: true },
+            include: {
+                genres: { include: { genre: true } },
+                tags: { include: { tag: true } },
+                studio: true,
+                seasons: {
+                    include: {
+                        episodes: { where: { isPublished: true } },
+                    },
+                },
+            },
+            orderBy: { averageRating: 'desc' },
+            take: 3,
+        });
+    }
+    async findTrending(limit = 10) {
+        return this.prisma.anime.findMany({
+            where: { isPublished: true },
+            include: {
+                genres: { include: { genre: true } },
+                tags: { include: { tag: true } },
+                studio: true,
+                seasons: true,
+            },
+            orderBy: { averageRating: 'desc' },
+            take: limit,
+        });
+    }
+    async findUpcoming(limit = 6) {
+        return this.prisma.anime.findMany({
+            where: {
+                status: 'upcoming',
+                isPublished: true,
+            },
+            include: {
+                genres: { include: { genre: true } },
+                tags: { include: { tag: true } },
+                studio: true,
+                seasons: true,
+            },
+            orderBy: { releaseDate: 'asc' },
+            take: limit,
+        });
+    }
+    async findCurrentSeason(limit = 32) {
+        const now = new Date();
+        const month = now.getMonth();
+        let seasonPeriod;
+        if (month >= 0 && month <= 2)
+            seasonPeriod = 'WINTER';
+        else if (month >= 3 && month <= 5)
+            seasonPeriod = 'SPRING';
+        else if (month >= 6 && month <= 8)
+            seasonPeriod = 'SUMMER';
+        else
+            seasonPeriod = 'FALL';
+        const currentYear = now.getFullYear();
+        return this.prisma.anime.findMany({
+            where: {
+                isPublished: true,
+                seasons: {
+                    some: {
+                        seasonPeriod: seasonPeriod,
+                        seasonYear: currentYear,
+                    },
+                },
+            },
+            include: {
+                genres: { include: { genre: true } },
+                tags: { include: { tag: true } },
+                studio: true,
+                seasons: true,
+            },
+            orderBy: { averageRating: 'desc' },
+            take: limit,
+        });
+    }
     async findOne(id) {
         const anime = await this.prisma.anime.findUnique({
             where: { id },
             include: {
                 genres: { include: { genre: true } },
+                tags: { include: { tag: true } },
                 studio: true,
                 seasons: {
                     include: {
-                        episodes: true,
+                        episodes: {
+                            include: { assets: true, subtitles: true },
+                            orderBy: { episodeNumber: 'asc' },
+                        },
                     },
                     orderBy: { order: 'asc' },
                 },
@@ -90,13 +228,23 @@ let AnimeService = class AnimeService {
         if (!anime) {
             throw new common_1.NotFoundException('Anime not found');
         }
-        return anime;
+        const airedEpisodes = anime.seasons.reduce((count, season) => count + season.episodes.filter((ep) => ep.isPublished).length, 0);
+        const completionPercentage = anime.totalEpisodes && anime.totalEpisodes > 0
+            ? Math.min(Math.round((airedEpisodes / anime.totalEpisodes) * 100), 100)
+            : null;
+        return {
+            ...anime,
+            completionPercentage,
+        };
     }
     async update(id, updateAnimeDto) {
-        const { genreIds, studioId, ...animeData } = updateAnimeDto;
+        const { genreIds, tagIds, studioId, ...animeData } = updateAnimeDto;
         await this.findOne(id);
         if (genreIds) {
             await this.prisma.animeGenre.deleteMany({ where: { animeId: id } });
+        }
+        if (tagIds) {
+            await this.prisma.animeTag.deleteMany({ where: { animeId: id } });
         }
         return this.prisma.anime.update({
             where: { id },
@@ -110,9 +258,17 @@ let AnimeService = class AnimeService {
                         })),
                     }
                     : undefined,
+                tags: tagIds
+                    ? {
+                        create: tagIds.map((tagId) => ({
+                            tag: { connect: { id: tagId } },
+                        })),
+                    }
+                    : undefined,
             },
             include: {
                 genres: { include: { genre: true } },
+                tags: { include: { tag: true } },
                 studio: true,
             },
         });

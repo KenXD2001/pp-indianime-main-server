@@ -16,12 +16,14 @@ const users_module_1 = require("./users/users.module");
 const anime_module_1 = require("./anime/anime.module");
 const genres_module_1 = require("./genres/genres.module");
 const studios_module_1 = require("./studios/studios.module");
+const tags_module_1 = require("./tags/tags.module");
 const seasons_module_1 = require("./seasons/seasons.module");
 const episodes_module_1 = require("./episodes/episodes.module");
 const watch_history_module_1 = require("./watch-history/watch-history.module");
 const continue_watching_module_1 = require("./continue-watching/continue-watching.module");
 const uploads_module_1 = require("./uploads/uploads.module");
 const streaming_module_1 = require("./streaming/streaming.module");
+const search_module_1 = require("./search/search.module");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
@@ -36,12 +38,14 @@ exports.AppModule = AppModule = __decorate([
             anime_module_1.AnimeModule,
             genres_module_1.GenresModule,
             studios_module_1.StudiosModule,
+            tags_module_1.TagsModule,
             seasons_module_1.SeasonsModule,
             episodes_module_1.EpisodesModule,
             watch_history_module_1.WatchHistoryModule,
             continue_watching_module_1.ContinueWatchingModule,
             uploads_module_1.UploadsModule,
             streaming_module_1.StreamingModule,
+            search_module_1.SearchModule,
         ],
     })
 ], AppModule);
