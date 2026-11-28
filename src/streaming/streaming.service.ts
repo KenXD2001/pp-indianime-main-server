@@ -10,6 +10,14 @@ export interface PlaybackTokenPayload {
   quality?: string;
 }
 
+/** Claims encoded in a playback JWT. */
+interface PlaybackTokenJwt {
+  sub: string;
+  episodeId: string;
+  type?: string;
+  quality?: string;
+}
+
 export interface PlaybackInfo {
   streamingUrl: string;
   token: string;
@@ -72,7 +80,9 @@ export class StreamingService {
       7200,
     );
 
-    const streamingUrl = this.configService.getOrThrow<string>('STREAMING_SERVER_URL');
+    const streamingUrl = this.configService.getOrThrow<string>(
+      'STREAMING_SERVER_URL',
+    );
 
     return {
       streamingUrl,
@@ -81,9 +91,11 @@ export class StreamingService {
     };
   }
 
-  async validatePlaybackToken(token: string): Promise<PlaybackTokenPayload | null> {
+  async validatePlaybackToken(
+    token: string,
+  ): Promise<PlaybackTokenPayload | null> {
     try {
-      const payload = this.jwtService.verify(token, {
+      const payload = this.jwtService.verify<PlaybackTokenJwt>(token, {
         secret: this.configService.getOrThrow<string>('JWT_ACCESS_SECRET'),
       });
 

@@ -51,6 +51,19 @@ enum SeasonPeriod {
   FALL
 }
 
+enum RelationType {
+  PREQUEL
+  SEQUEL
+  SIDE_STORY
+  MOVIE
+  ONA
+  OVA
+  SPECIAL
+  SPIN_OFF
+  SUMMARY
+  OTHER
+}
+
 model User {
   id          String   @id @default(uuid())
   email       String   @unique
@@ -97,6 +110,9 @@ model Anime {
   genres  AnimeGenre[]
   tags    AnimeTag[]
   seasons Season[]
+
+  relations  AnimeRelation[] @relation("AnimeRelations")
+  relatedIn  AnimeRelation[] @relation("RelatedFrom")
 
   @@index([title])
   @@index([isPublished])
@@ -153,6 +169,29 @@ model AnimeTag {
   @@unique([animeId, tagId])
   @@index([tagId])
   @@map("anime_tags")
+}
+
+/// Links a catalog entry to another entry within the same franchise
+/// (e.g. a season to its movie, a prequel to its sequel).
+/// Relations are directional (`animeId` -> `relatedAnimeId`) and carry a
+/// chronological `order` used to render franchise chains in order.
+model AnimeRelation {
+  id        String       @id @default(uuid())
+  relation  RelationType
+  order     Int          @default(0)
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+
+  animeId        String
+  relatedAnimeId String
+
+  anime        Anime @relation("AnimeRelations", fields: [animeId], references: [id], onDelete: Cascade)
+  relatedAnime Anime @relation("RelatedFrom", fields: [relatedAnimeId], references: [id], onDelete: Cascade)
+
+  @@unique([animeId, relatedAnimeId])
+  @@index([relatedAnimeId])
+  @@index([animeId, order])
+  @@map("anime_relations")
 }
 
 model Studio {

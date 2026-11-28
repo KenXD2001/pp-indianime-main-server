@@ -10,10 +10,16 @@ import {
   UseGuards,
   ParseUUIDPipe,
 } from '@nestjs/common';
-import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth } from '@nestjs/swagger';
+import {
+  ApiTags,
+  ApiOperation,
+  ApiResponse,
+  ApiBearerAuth,
+} from '@nestjs/swagger';
 import { AnimeService } from './anime.service';
 import { CreateAnimeDto } from './dto/create-anime.dto';
 import { UpdateAnimeDto } from './dto/update-anime.dto';
+import { SetRelationsDto } from './dto/set-relations.dto';
 import { JwtAuthGuard, RolesGuard, Roles } from '../common';
 
 @ApiTags('Anime')
@@ -79,18 +85,14 @@ export class AnimeController {
   @ApiOperation({ summary: 'Get trending anime' })
   @ApiResponse({ status: 200, description: 'Trending anime returned' })
   async findTrending(@Query('limit') limit?: string) {
-    return this.animeService.findTrending(
-      limit ? parseInt(limit, 10) : 10,
-    );
+    return this.animeService.findTrending(limit ? parseInt(limit, 10) : 10);
   }
 
   @Get('upcoming')
   @ApiOperation({ summary: 'Get upcoming anime' })
   @ApiResponse({ status: 200, description: 'Upcoming anime returned' })
   async findUpcoming(@Query('limit') limit?: string) {
-    return this.animeService.findUpcoming(
-      limit ? parseInt(limit, 10) : 6,
-    );
+    return this.animeService.findUpcoming(limit ? parseInt(limit, 10) : 6);
   }
 
   @Get('current-season')
@@ -108,6 +110,30 @@ export class AnimeController {
   @ApiResponse({ status: 404, description: 'Anime not found' })
   async findOne(@Param('id', ParseUUIDPipe) id: string) {
     return this.animeService.findOne(id);
+  }
+
+  @Get(':id/relations')
+  @ApiOperation({
+    summary: 'Get chronological franchise relations for an anime',
+  })
+  @ApiResponse({ status: 200, description: 'Relations returned' })
+  async getRelations(@Param('id', ParseUUIDPipe) id: string) {
+    return this.animeService.getRelations(id);
+  }
+
+  @Put(':id/relations')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('ADMIN')
+  @ApiBearerAuth()
+  @ApiOperation({
+    summary: 'Replace the relation set for an anime (admin only)',
+  })
+  @ApiResponse({ status: 200, description: 'Relations updated' })
+  async setRelations(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() setRelationsDto: SetRelationsDto,
+  ) {
+    return this.animeService.setRelations(id, setRelationsDto);
   }
 
   @Put(':id')

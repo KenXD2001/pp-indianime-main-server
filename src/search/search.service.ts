@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import { Prisma } from '@prisma/client';
 import { PrismaService } from '../database/prisma.service';
 
 @Injectable()
@@ -17,7 +18,7 @@ export class SearchService {
   ) {
     const skip = (page - 1) * limit;
 
-    const where: any = {
+    const where: Prisma.AnimeWhereInput = {
       isPublished: true,
     };
 
@@ -40,7 +41,7 @@ export class SearchService {
       where.status = status;
     }
 
-    let orderBy: any = { createdAt: 'desc' };
+    let orderBy: Prisma.AnimeOrderByWithRelationInput = { createdAt: 'desc' };
     switch (sort) {
       case 'newest':
         orderBy = { releaseDate: 'desc' };

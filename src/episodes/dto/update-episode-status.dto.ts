@@ -1,4 +1,10 @@
-import { IsString, IsOptional, IsArray, ValidateNested, IsNumber } from 'class-validator';
+import {
+  IsString,
+  IsOptional,
+  IsArray,
+  ValidateNested,
+  IsNumber,
+} from 'class-validator';
 import { Type } from 'class-transformer';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
@@ -18,7 +24,10 @@ class AssetDto {
 }
 
 export class UpdateEpisodeStatusDto {
-  @ApiProperty({ example: 'COMPLETED', enum: ['PENDING', 'PROCESSING', 'COMPLETED', 'FAILED'] })
+  @ApiProperty({
+    example: 'COMPLETED',
+    enum: ['PENDING', 'PROCESSING', 'COMPLETED', 'FAILED'],
+  })
   @IsString()
   processingStatus: string;
 
@@ -29,7 +38,9 @@ export class UpdateEpisodeStatusDto {
   @IsOptional()
   assets?: AssetDto[];
 
-  @ApiPropertyOptional({ example: 'https://s3.../thumbnails/ep1/thumbnail.jpg' })
+  @ApiPropertyOptional({
+    example: 'https://s3.../thumbnails/ep1/thumbnail.jpg',
+  })
   @IsString()
   @IsOptional()
   thumbnailUrl?: string;

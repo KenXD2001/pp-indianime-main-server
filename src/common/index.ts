@@ -4,3 +4,4 @@ export * from './guards/jwt-auth.guard';
 export * from './guards/api-key.guard';
 export * from './filters/global-exception.filter';
 export * from './interceptors/transform.interceptor';
+export * from './types/authenticated-user';

@@ -1,8 +1,35 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  Injectable,
+  NotFoundException,
+  BadRequestException,
+} from '@nestjs/common';
 import { PrismaService } from '../database/prisma.service';
 import { CreateAnimeDto } from './dto/create-anime.dto';
 import { UpdateAnimeDto } from './dto/update-anime.dto';
-import { Prisma } from '@prisma/client';
+import { SetRelationsDto } from './dto/set-relations.dto';
+import {
+  Prisma,
+  AnimeFormat,
+  AnimeSource,
+  CountryOfOrigin,
+  SeasonPeriod,
+} from '@prisma/client';
+import { parseEnumParam } from '../common/utils/enum.utils';
+
+const relatedAnimeSelect = {
+  id: true,
+  title: true,
+  posterUrl: true,
+  bannerUrl: true,
+  format: true,
+  type: true,
+  seasonYear: true,
+  releaseDate: true,
+  averageRating: true,
+  totalEpisodes: true,
+  status: true,
+  countryOfOrigin: true,
+} satisfies Prisma.AnimeSelect;
 
 @Injectable()
 export class AnimeService {
@@ -70,14 +97,21 @@ export class AnimeService {
     if (tagId) {
       where.tags = { some: { tagId } };
     }
-    if (format) {
-      where.format = format as any;
+    const formatEnum = parseEnumParam(format, AnimeFormat, 'format');
+    if (formatEnum) {
+      where.format = formatEnum;
     }
-    if (source) {
-      where.source = source as any;
+    const sourceEnum = parseEnumParam(source, AnimeSource, 'source');
+    if (sourceEnum) {
+      where.source = sourceEnum;
     }
-    if (countryOfOrigin) {
-      where.countryOfOrigin = countryOfOrigin as any;
+    const countryOfOriginEnum = parseEnumParam(
+      countryOfOrigin,
+      CountryOfOrigin,
+      'countryOfOrigin',
+    );
+    if (countryOfOriginEnum) {
+      where.countryOfOrigin = countryOfOriginEnum;
     }
     if (seasonYear) {
       where.seasonYear = parseInt(seasonYear, 10);
@@ -194,11 +228,11 @@ export class AnimeService {
   async findCurrentSeason(limit = 32) {
     const now = new Date();
     const month = now.getMonth();
-    let seasonPeriod: string;
-    if (month >= 0 && month <= 2) seasonPeriod = 'WINTER';
-    else if (month >= 3 && month <= 5) seasonPeriod = 'SPRING';
-    else if (month >= 6 && month <= 8) seasonPeriod = 'SUMMER';
-    else seasonPeriod = 'FALL';
+    let seasonPeriod: SeasonPeriod;
+    if (month >= 0 && month <= 2) seasonPeriod = SeasonPeriod.WINTER;
+    else if (month >= 3 && month <= 5) seasonPeriod = SeasonPeriod.SPRING;
+    else if (month >= 6 && month <= 8) seasonPeriod = SeasonPeriod.SUMMER;
+    else seasonPeriod = SeasonPeriod.FALL;
 
     const currentYear = now.getFullYear();
 
@@ -207,7 +241,7 @@ export class AnimeService {
         isPublished: true,
         seasons: {
           some: {
-            seasonPeriod: seasonPeriod as any,
+            seasonPeriod,
             seasonYear: currentYear,
           },
         },
@@ -238,6 +272,12 @@ export class AnimeService {
             },
           },
           orderBy: { order: 'asc' },
+        },
+        relations: {
+          include: {
+            relatedAnime: { select: relatedAnimeSelect },
+          },
+          orderBy: [{ order: 'asc' }, { relation: 'asc' }],
         },
       },
     });
@@ -314,6 +354,94 @@ export class AnimeService {
     return this.prisma.anime.update({
       where: { id },
       data: { isPublished: !anime.isPublished },
+    });
+  }
+
+  /**
+   * Chronological franchise chain for an entry: direct relations from this
+   * entry plus reverse relations pointing at it, merged and sorted by order.
+   */
+  async getRelations(id: string) {
+    await this.findOne(id);
+
+    const [outgoing, incoming] = await this.prisma.$transaction([
+      this.prisma.animeRelation.findMany({
+        where: { animeId: id },
+        include: { relatedAnime: { select: relatedAnimeSelect } },
+        orderBy: [{ order: 'asc' }, { relation: 'asc' }],
+      }),
+      this.prisma.animeRelation.findMany({
+        where: { relatedAnimeId: id },
+        include: { anime: { select: relatedAnimeSelect } },
+        orderBy: [{ order: 'asc' }, { relation: 'asc' }],
+      }),
+    ]);
+
+    const relations = [
+      ...outgoing.map((r) => ({
+        id: r.id,
+        relation: r.relation,
+        order: r.order,
+        direction: 'outgoing' as const,
+        anime: r.relatedAnime,
+      })),
+      ...incoming.map((r) => ({
+        id: r.id,
+        relation: r.relation,
+        order: r.order,
+        direction: 'incoming' as const,
+        anime: r.anime,
+      })),
+    ];
+
+    relations.sort(
+      (a, b) =>
+        a.order - b.order ||
+        (a.anime.seasonYear ?? 0) - (b.anime.seasonYear ?? 0) ||
+        a.relation.localeCompare(b.relation),
+    );
+
+    return { relations };
+  }
+
+  /**
+   * Replace the complete relation set for an entry (admin only).
+   */
+  async setRelations(id: string, dto: SetRelationsDto) {
+    await this.findOne(id);
+
+    const relatedIds = dto.relations.map((r) => r.relatedAnimeId);
+    if (new Set(relatedIds).size !== relatedIds.length) {
+      throw new BadRequestException('Duplicate entries in relations list');
+    }
+    if (relatedIds.includes(id)) {
+      throw new BadRequestException('An anime cannot be related to itself');
+    }
+    const found = await this.prisma.anime.findMany({
+      where: { id: { in: relatedIds } },
+      select: { id: true },
+    });
+    if (found.length !== relatedIds.length) {
+      throw new BadRequestException('One or more related anime were not found');
+    }
+
+    return this.prisma.$transaction(async (tx) => {
+      await tx.animeRelation.deleteMany({ where: { animeId: id } });
+      if (dto.relations.length > 0) {
+        await tx.animeRelation.createMany({
+          data: dto.relations.map((r, index) => ({
+            animeId: id,
+            relatedAnimeId: r.relatedAnimeId,
+            relation: r.relation,
+            order: r.order ?? index,
+          })),
+        });
+      }
+      return tx.animeRelation.findMany({
+        where: { animeId: id },
+        include: { relatedAnime: { select: relatedAnimeSelect } },
+        orderBy: [{ order: 'asc' }, { relation: 'asc' }],
+      });
     });
   }
 }

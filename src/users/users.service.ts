@@ -1,4 +1,10 @@
-import { Injectable, NotFoundException, UnauthorizedException, ConflictException, Logger } from '@nestjs/common';
+import {
+  Injectable,
+  NotFoundException,
+  UnauthorizedException,
+  ConflictException,
+  Logger,
+} from '@nestjs/common';
 import { PrismaService } from '../database/prisma.service';
 import { UpdateProfileDto } from './dto/update-profile.dto';
 import { UpdatePasswordDto } from './dto/update-password.dto';
@@ -133,7 +139,16 @@ export class UsersService {
   }
 
   async getDashboardStats() {
-    const [totalUsers, totalAnime, totalEpisodes, publishedAnime, totalGenres, totalStudios, totalSeasons, totalPublishedEpisodes] = await Promise.all([
+    const [
+      totalUsers,
+      totalAnime,
+      totalEpisodes,
+      publishedAnime,
+      totalGenres,
+      totalStudios,
+      totalSeasons,
+      totalPublishedEpisodes,
+    ] = await Promise.all([
       this.prisma.user.count(),
       this.prisma.anime.count(),
       this.prisma.episode.count(),

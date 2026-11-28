@@ -74,7 +74,10 @@ export class CreateAnimeDto {
   @IsOptional()
   source?: AnimeSource;
 
-  @ApiPropertyOptional({ enum: CountryOfOrigin, example: CountryOfOrigin.JAPAN })
+  @ApiPropertyOptional({
+    enum: CountryOfOrigin,
+    example: CountryOfOrigin.JAPAN,
+  })
   @IsEnum(CountryOfOrigin)
   @IsOptional()
   countryOfOrigin?: CountryOfOrigin;

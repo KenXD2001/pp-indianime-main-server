@@ -1,3 +1,61 @@
+# PP Indianime — Main Server
+
+Backend API for PP Indianime: catalog (anime, seasons, episodes, genres,
+studios, tags), auth (JWT access/refresh), streaming/playback tokens,
+watch history, and admin operations.
+
+## Getting started
+
+```bash
+npm install
+cp .env.example .env        # set DATABASE_URL, Redis, storage, secrets
+npm run db:generate         # prisma generate
+npx prisma migrate deploy   # apply migrations
+npm run start:dev           # watch mode on http://localhost:8081
+```
+
+Requires PostgreSQL (local default `pp_indianime_local`) and Redis on
+`localhost:6379`. Swagger docs: `http://localhost:8081/api/docs`.
+
+## Scripts
+
+| Command             | Description                              |
+| ------------------- | ---------------------------------------- |
+| `npm run start`     | Single run (no watch)                    |
+| `npm run start:dev` | Watch mode                               |
+| `npm run start:prod`| Run the committed build (`dist/main.js`) |
+| `npm run build`     | nest build (emits `dist/main.js`)        |
+| `npm run lint`      | ESLint with --fix                        |
+| `npm run db:seed`   | Seed the database                        |
+
+## Catalog model
+
+Each catalog entry is a self-contained, watchable unit, mirroring how
+AniWaves organizes its catalog:
+
+- **Anime** — one entry per *season / part*, not per franchise. Formats:
+  `TV`, `MOVIE`, `OVA`, `ONA`, `SPECIAL`, `MUSIC`. A single-season show is
+  one entry with one season; a multi-season show is several entries.
+- **Season** — belongs to one anime, holds its own episodes (and per-season
+  poster/trailer/metadata). Multi-season shows add seasons in watch order.
+  Single-part movies use a single season (create one season named e.g.
+  "The Movie" and put the parts/segments in as episodes).
+- **Episode** — numbered per season. Movies with multiple parts are just
+  episodes ("Part 1", "Part 2", ...).
+- **AnimeRelation** — links entries within a franchise into a chronological
+  chain. Directional (`animeId` -> `relatedAnimeId`) and ordered by `order`.
+  The relation type describes what the *related* entry is to this one
+  (`SEQUEL`, `PREQUEL`, `MOVIE`, `SIDE_STORY`, `OVA`, `ONA`, `SPECIAL`,
+  `SPIN_OFF`, `SUMMARY`, `OTHER`). The anime detail API merges outgoing and
+  reverse relations so the UI can render the chain in watch order;
+  `PUT /api/v1/anime/:id/relations` (admin) replaces an entry's outgoing set.
+- The detail page shows the chain as "Related"; movies are first-class
+  entries with their own pages, episodes, posters and metadata.
+
+The stock NestJS README follows below for reference.
+
+---
+
 <p align="center">
   <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
 </p>

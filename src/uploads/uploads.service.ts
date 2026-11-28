@@ -33,15 +33,24 @@ export class UploadsService {
   private readonly s3PublicUrl: string;
 
   constructor(private readonly configService: ConfigService) {
-    this.bucket = this.configService.get<string>('S3_BUCKET', 'indianime-media');
+    this.bucket = this.configService.get<string>(
+      'S3_BUCKET',
+      'indianime-media',
+    );
     this.s3PublicUrl = this.configService.get<string>('S3_PUBLIC_URL', '');
 
     this.s3 = new S3Client({
-      endpoint: this.configService.get<string>('S3_ENDPOINT', 'http://localhost:4566'),
+      endpoint: this.configService.get<string>(
+        'S3_ENDPOINT',
+        'http://localhost:4566',
+      ),
       region: this.configService.get<string>('S3_REGION', 'us-east-1'),
       credentials: {
         accessKeyId: this.configService.get<string>('S3_ACCESS_KEY', 'test'),
-        secretAccessKey: this.configService.get<string>('S3_SECRET_KEY', 'test'),
+        secretAccessKey: this.configService.get<string>(
+          'S3_SECRET_KEY',
+          'test',
+        ),
       },
       forcePathStyle: true,
     });
@@ -66,11 +75,15 @@ export class UploadsService {
     });
 
     getSignedUrl(this.s3, command, { expiresIn })
-      .then((url) => {
-        this.logger.log(`Generated presigned URL for s3://${this.bucket}/${key} (expires in ${expiresIn}s)`);
+      .then(() => {
+        this.logger.log(
+          `Generated presigned URL for s3://${this.bucket}/${key} (expires in ${expiresIn}s)`,
+        );
       })
-      .catch((err) => {
-        this.logger.error(`Failed to generate presigned URL: ${err.message}`);
+      .catch((err: unknown) => {
+        this.logger.error(
+          `Failed to generate presigned URL: ${err instanceof Error ? err.message : String(err)}`,
+        );
       });
 
     const publicUrl = `${this.s3PublicUrl}/${key}`;
@@ -102,7 +115,9 @@ export class UploadsService {
 
     const uploadUrl = await getSignedUrl(this.s3, command, { expiresIn });
 
-    this.logger.log(`Generated presigned URL for s3://${this.bucket}/${key} (expires in ${expiresIn}s)`);
+    this.logger.log(
+      `Generated presigned URL for s3://${this.bucket}/${key} (expires in ${expiresIn}s)`,
+    );
 
     const publicUrl = this.s3PublicUrl ? `${this.s3PublicUrl}/${key}` : '';
     const expiresAt = new Date(Date.now() + expiresIn * 1000).toISOString();
@@ -110,7 +125,10 @@ export class UploadsService {
     return { uploadUrl, key, publicUrl, expiresAt };
   }
 
-  async uploadFile(file: Express.Multer.File, folder: string): Promise<UploadResult> {
+  async uploadFile(
+    file: Express.Multer.File,
+    folder: string,
+  ): Promise<UploadResult> {
     const ext = path.extname(file.originalname);
     const uniqueName = `${crypto.randomUUID()}${ext}`;
     const key = `${folder}/${uniqueName}`;
@@ -140,7 +158,10 @@ export class UploadsService {
     };
   }
 
-  async uploadMultiple(files: Express.Multer.File[], folder: string): Promise<UploadResult[]> {
+  async uploadMultiple(
+    files: Express.Multer.File[],
+    folder: string,
+  ): Promise<UploadResult[]> {
     const uploads = await Promise.all(
       files.map((file) => this.uploadFile(file, folder)),
     );

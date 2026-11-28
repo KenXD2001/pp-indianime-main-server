@@ -5,8 +5,14 @@ import { PrismaService } from '../database/prisma.service';
 export class WatchHistoryService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async recordWatch(userId: string, episodeId: string, progress: number, duration: number) {
-    const percentage = duration > 0 ? Math.min((progress / duration) * 100, 100) : 0;
+  async recordWatch(
+    userId: string,
+    episodeId: string,
+    progress: number,
+    duration: number,
+  ) {
+    const percentage =
+      duration > 0 ? Math.min((progress / duration) * 100, 100) : 0;
 
     return this.prisma.watchHistory.upsert({
       where: {

@@ -3,7 +3,7 @@ import { ConfigService } from '@nestjs/config';
 import { PrismaService } from '../database/prisma.service';
 import { CreateEpisodeDto } from './dto/create-episode.dto';
 import { UpdateEpisodeDto } from './dto/update-episode.dto';
-import { ProcessingStatus } from '@prisma/client';
+import { ProcessingStatus, Prisma } from '@prisma/client';
 import * as crypto from 'crypto';
 
 @Injectable()
@@ -23,7 +23,8 @@ export class EpisodesService {
         synopsis: createEpisodeDto.synopsis,
         duration: createEpisodeDto.duration,
         thumbnailUrl: createEpisodeDto.thumbnailUrl,
-        processingStatus: createEpisodeDto.processingStatus || ProcessingStatus.PENDING,
+        processingStatus:
+          createEpisodeDto.processingStatus || ProcessingStatus.PENDING,
         seasonId,
       },
     });
@@ -56,7 +57,7 @@ export class EpisodesService {
       where: { id },
       data: {
         ...updateEpisodeDto,
-        processingStatus: updateEpisodeDto.processingStatus as ProcessingStatus | undefined,
+        processingStatus: updateEpisodeDto.processingStatus,
       },
     });
   }
@@ -98,11 +99,15 @@ export class EpisodesService {
 
   async updateProcessingStatus(
     id: string,
-    dto: { processingStatus: string; assets?: { quality: string; playlistUrl: string; fileSize?: number }[]; thumbnailUrl?: string },
+    dto: {
+      processingStatus: string;
+      assets?: { quality: string; playlistUrl: string; fileSize?: number }[];
+      thumbnailUrl?: string;
+    },
   ) {
     await this.findOne(id);
 
-    const updateData: any = {
+    const updateData: Prisma.EpisodeUpdateInput = {
       processingStatus: dto.processingStatus as ProcessingStatus,
     };
 
@@ -151,8 +156,11 @@ export class EpisodesService {
   }
 
   async triggerProcessing(episodeId: string, videoUrl: string) {
-    const episode = await this.findOne(episodeId);
-    const mediaProcessorUrl = this.configService.get<string>('MEDIA_PROCESSOR_URL');
+    // Ensure the episode exists and is visible (throws NotFound otherwise)
+    await this.findOne(episodeId);
+    const mediaProcessorUrl = this.configService.get<string>(
+      'MEDIA_PROCESSOR_URL',
+    );
     const backendUrl = this.configService.get<string>('HOST', 'localhost');
     const backendPort = this.configService.get<number>('PORT', 8081);
 
@@ -163,26 +171,33 @@ export class EpisodesService {
     const jobId = crypto.randomUUID();
     const callbackUrl = `http://${backendUrl}:${backendPort}/api/v1/episodes/${episodeId}/status`;
 
-    this.logger.log(`Triggering processing for episode ${episodeId}, job ${jobId}`);
+    this.logger.log(
+      `Triggering processing for episode ${episodeId}, job ${jobId}`,
+    );
 
-    const response = await fetch(`${mediaProcessorUrl}/api/v1/processing/process`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        job_id: jobId,
-        episode_id: episodeId,
-        video_url: videoUrl,
-        callback_url: callbackUrl,
-      }),
-    });
+    const response = await fetch(
+      `${mediaProcessorUrl}/api/v1/processing/process`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          job_id: jobId,
+          episode_id: episodeId,
+          video_url: videoUrl,
+          callback_url: callbackUrl,
+        }),
+      },
+    );
 
     if (!response.ok) {
       const text = await response.text();
-      this.logger.error(`Media processor responded with ${response.status}: ${text}`);
+      this.logger.error(
+        `Media processor responded with ${response.status}: ${text}`,
+      );
       throw new Error(`Media processor returned ${response.status}`);
     }
 
-    const result = await response.json();
+    const result: unknown = await response.json();
     this.logger.log(`Processing triggered: ${JSON.stringify(result)}`);
 
     await this.prisma.episode.update({
@@ -190,6 +205,10 @@ export class EpisodesService {
       data: { processingStatus: ProcessingStatus.PENDING },
     });
 
-    return { jobId, status: 'queued', message: 'Video processing triggered successfully' };
+    return {
+      jobId,
+      status: 'queued',
+      message: 'Video processing triggered successfully',
+    };
   }
 }

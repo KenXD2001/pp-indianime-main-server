@@ -45,4 +45,4 @@ async function bootstrap() {
   logger.log(`Application is running on: http://${host}:${port}`);
   logger.log(`Swagger documentation: http://${host}:${port}/api/docs`);
 }
-bootstrap();
+void bootstrap();

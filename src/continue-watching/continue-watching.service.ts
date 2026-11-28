@@ -5,8 +5,14 @@ import { PrismaService } from '../database/prisma.service';
 export class ContinueWatchingService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async updateProgress(userId: string, episodeId: string, progress: number, duration: number) {
-    const percentage = duration > 0 ? Math.min((progress / duration) * 100, 100) : 0;
+  async updateProgress(
+    userId: string,
+    episodeId: string,
+    progress: number,
+    duration: number,
+  ) {
+    const percentage =
+      duration > 0 ? Math.min((progress / duration) * 100, 100) : 0;
     const isCompleted = percentage >= 90;
 
     return this.prisma.continueWatching.upsert({

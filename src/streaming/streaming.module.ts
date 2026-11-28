@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { JwtModule } from '@nestjs/jwt';
 import { ConfigModule, ConfigService } from '@nestjs/config';
+import type { StringValue } from 'ms';
 import { StreamingService } from './streaming.service';
 import { StreamingController } from './streaming.controller';
 
@@ -11,7 +12,9 @@ import { StreamingController } from './streaming.controller';
       useFactory: (configService: ConfigService) => ({
         secret: configService.getOrThrow<string>('JWT_ACCESS_SECRET'),
         signOptions: {
-          expiresIn: configService.getOrThrow<string>('JWT_ACCESS_EXPIRATION') as any,
+          expiresIn: configService.getOrThrow<string>(
+            'JWT_ACCESS_EXPIRATION',
+          ) as StringValue,
         },
       }),
       inject: [ConfigService],

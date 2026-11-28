@@ -12,7 +12,7 @@ import {
 import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
 import { WatchHistoryService } from './watch-history.service';
 import { RecordWatchDto } from './dto/record-watch.dto';
-import { JwtAuthGuard, CurrentUser } from '../common';
+import { JwtAuthGuard, CurrentUser, AuthenticatedUser } from '../common';
 
 @ApiTags('Watch History')
 @Controller('api/v1/watch-history')
@@ -24,7 +24,7 @@ export class WatchHistoryController {
   @Post()
   @ApiOperation({ summary: 'Record watch progress' })
   async recordWatch(
-    @CurrentUser() user: any,
+    @CurrentUser() user: AuthenticatedUser,
     @Body() recordWatchDto: RecordWatchDto,
   ) {
     return this.watchHistoryService.recordWatch(
@@ -38,7 +38,7 @@ export class WatchHistoryController {
   @Get()
   @ApiOperation({ summary: 'Get watch history' })
   async getHistory(
-    @CurrentUser() user: any,
+    @CurrentUser() user: AuthenticatedUser,
     @Query('page') page?: string,
     @Query('limit') limit?: string,
   ) {
@@ -52,7 +52,7 @@ export class WatchHistoryController {
   @Delete(':episodeId')
   @ApiOperation({ summary: 'Remove episode from history' })
   async removeFromHistory(
-    @CurrentUser() user: any,
+    @CurrentUser() user: AuthenticatedUser,
     @Param('episodeId', ParseUUIDPipe) episodeId: string,
   ) {
     return this.watchHistoryService.removeFromHistory(user.id, episodeId);
@@ -60,7 +60,7 @@ export class WatchHistoryController {
 
   @Delete()
   @ApiOperation({ summary: 'Clear all watch history' })
-  async clearHistory(@CurrentUser() user: any) {
+  async clearHistory(@CurrentUser() user: AuthenticatedUser) {
     return this.watchHistoryService.clearHistory(user.id);
   }
 }

@@ -15,7 +15,7 @@ import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
 import { EpisodesService } from '../episodes.service';
 import { UpdateEpisodeStatusDto } from '../dto/update-episode-status.dto';
 import { JwtAuthGuard, RolesGuard, Roles, ApiKeyGuard } from '../../common';
-import { IsString, IsOptional } from 'class-validator';
+import { IsString } from 'class-validator';
 
 class CreateSubtitleDto {
   @IsString()
@@ -41,16 +41,16 @@ export class EpisodesTopController {
   @Get('recent')
   @ApiOperation({ summary: 'Get recently updated episodes' })
   async findRecent(@Query('limit') limit?: string) {
-    return this.episodesService.findRecent(
-      limit ? parseInt(limit, 10) : 10,
-    );
+    return this.episodesService.findRecent(limit ? parseInt(limit, 10) : 10);
   }
 
   @Post(':id/process')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('ADMIN')
   @ApiBearerAuth()
-  @ApiOperation({ summary: 'Trigger video processing for an episode (admin only)' })
+  @ApiOperation({
+    summary: 'Trigger video processing for an episode (admin only)',
+  })
   async triggerProcessing(
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: TriggerProcessingDto,
@@ -63,7 +63,10 @@ export class EpisodesTopController {
 
   @Put(':id/status')
   @UseGuards(ApiKeyGuard)
-  @ApiOperation({ summary: 'Update episode processing status (internal - media processor callback)' })
+  @ApiOperation({
+    summary:
+      'Update episode processing status (internal - media processor callback)',
+  })
   async updateStatus(
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: UpdateEpisodeStatusDto,
